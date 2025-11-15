@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PLC Monitoring Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <h1>KMITL Monitoring Dashboard</h1>
+
+  <div id="status-bar">
+    <div class="status-block">
+      <span>HMI Gateway:</span>
+      <span id="hmi-status" class="offline">OFFLINE</span>
+    </div>
+    <div class="status-block">
+      <span>Last Update:</span>
+      <span id="timestamp">--</span>
+    </div>
+  </div>
+
+  <div id="plc-container">
+    <!-- PLC1 -->
+    <div class="plc-box">
+      <h2>PLC 1 (<span id="plc1-status" class="offline">OFFLINE</span>)</h2>
+
+      <div class="plc-image">
+        <img src="siemens-logo.png"/>
+      </div>
+
+      <div class="row">
+        <label>M0:</label>
+        <button onclick="writeM('plc1_m0', true)">ON</button>
+        <button onclick="writeM('plc1_m0', false)">OFF</button>
+      </div>
+
+      <div class="row">
+        <label>D0:</label>
+        <input id="plc1_d0" type="number" min="-32768" max="32767">
+        <button onclick="writeD('plc1_d0')">SET</button>
+      </div>
+
+      <div class="row data-row">
+        <span>M0: <strong id="plc1-m0">--</strong></span>
+        <span>D0: <strong id="plc1-d0-val">--</strong></span>
+      </div>
+    </div>
+
+    <!-- PLC2 -->
+    <div class="plc-box">
+      <h2>PLC 2 (<span id="plc2-status" class="offline">OFFLINE</span>)</h2>
+
+      <div class="plc-image">
+        <img src="samkoon-fas.png"/>
+      </div>
+
+      <div class="row">
+        <label>M0:</label>
+        <button onclick="writeM('plc2_m0', true)">ON</button>
+        <button onclick="writeM('plc2_m0', false)">OFF</button>
+      </div>
+
+      <div class="row">
+        <label>D0:</label>
+        <input id="plc2_d0" type="number" min="-32768" max="32767">
+        <button onclick="writeD('plc2_d0')">SET</button>
+      </div>
+
+      <div class="row data-row">
+        <span>M0: <strong id="plc2-m0">--</strong></span>
+        <span>D0: <strong id="plc2-d0-val">--</strong></span>
+      </div>
+    </div>
+
+    <!-- PLC3 -->
+    <div class="plc-box">
+      <h2>PLC 3 (<span id="plc3-status" class="offline">OFFLINE</span>)</h2>
+
+      <div class="plc-image">
+        <img src="samkoon-fas.png"/>
+      </div>
+
+      <div class="row">
+        <label>M0:</label>
+        <button onclick="writeM('plc3_m0', true)">ON</button>
+        <button onclick="writeM('plc3_m0', false)">OFF</button>
+      </div>
+
+      <div class="row">
+        <label>D0:</label>
+        <input id="plc3_d0" type="number" min="-32768" max="32767">
+        <button onclick="writeD('plc3_d0')">SET</button>
+      </div>
+
+      <div class="row data-row">
+        <span>M0: <strong id="plc3-m0">--</strong></span>
+        <span>D0: <strong id="plc3-d0-val">--</strong></span>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>
