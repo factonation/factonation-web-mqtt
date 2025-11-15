@@ -8,7 +8,6 @@ const topicHmiStatus = `${topicPrefix}/hmi/status`;
 const topicHmiDataRead = `${topicPrefix}/hmi/data-read`;
 const topicHmiDataWrite = `${topicPrefix}/hmi/data-write`;
 
-
 // =====================
 // MQTT Connections
 // =====================
@@ -31,6 +30,7 @@ const client = mqtt.connect("wss://broker.emqx.io:8084/mqtt", {
 const setText = (id, text, onlineStatus) => {
   const element = document.getElementById(id);
   element.textContent = text;
+
   if (onlineStatus === true) {
     element.classList.remove("offline");
     element.classList.add("online");
@@ -38,6 +38,7 @@ const setText = (id, text, onlineStatus) => {
     element.classList.remove("online");
     element.classList.add("offline");
   }
+
 };
 
 // =====================
@@ -54,6 +55,10 @@ client.on("connect", () => {
 // When disconnected
 client.on("close", () => {
 });
+
+// =====================
+// Connection Handling
+// =====================
 
 let lastHeartbeat = Date.now();
 
@@ -88,7 +93,7 @@ setInterval(() => {
 }, 1000);
 
 // =====================
-// UPDATE UI
+// Update UI
 // =====================
 function updatePLCData(data) {
   setText("timestamp", new Date().toLocaleTimeString());
@@ -110,7 +115,7 @@ function updatePLCData(data) {
 }
 
 // =====================
-// WRITE BACK TO HMI
+// Write Data
 // =====================
 
 function createJsonPayload(key, value) {
